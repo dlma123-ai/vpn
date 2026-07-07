@@ -1,0 +1,29 @@
+version: "3.8"
+services:
+  xray:
+    image: teddysun/xray:latest
+    container_name: xray
+    volumes:
+      - ./xray/config.json:/etc/xray/config.json:ro
+    ports:
+      - "80:80"
+      - "443:443"
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    container_name: backend
+    environment:
+      - PORT=3000
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./backend:/usr/src/app
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: frontend
+    ports:
+      - "8080:80"
+    restart: unless-stopped
